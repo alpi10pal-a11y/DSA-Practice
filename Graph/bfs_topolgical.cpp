@@ -1,0 +1,44 @@
+// C++ program to print topological sorting of a DAG
+
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int V,E;
+    cin>>V>>E;
+    vector<int>adj[V];
+    for(int i =0;i<E;i++){
+        int u,v;
+        cin>>u>>v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    vector<bool>visited(V,false);
+    queue<int>q;
+    vector<int>indegree(V,0);
+    for(int u =0;u<V;i++){
+        for(int &v:adj[u]){
+            indegree[v]++;
+        }
+    }
+    for(int i =0;i<V;i++){
+        if(indegree[i] ==0){
+            q.push(i);
+        }
+    }
+    vector<int>topo;
+    while(!q.empty()){
+        int u = q.front();
+        topo.push_back(u);
+        q.pop();
+        for(int &v:adj[u]){
+            indegree[v]--;
+            if(indegree[v] == 0) q.push(v);
+        }
+    }
+    for(int &u:topo){
+        cout<<u<<" ";
+    }
+    cout<<endl;
+    return 0;
+}
